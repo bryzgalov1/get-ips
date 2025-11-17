@@ -1,0 +1,52 @@
+html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 11px;
+    max-width: 600px;
+    overflow-x: hidden;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ips {
+    position: relative;
+    margin: 0 0 11px;
+    font-size: 27px;
+    line-height: 27px;
+    font-weight: normal;
+    color: red;
+    font-family: monospace;
+}
+
+.button {
+    padding: 11px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.loading {
+    display: block;
+    animation-name: spin;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    position: absolute;
+    margin: auto;
+    inset: 0;
+    height: 40px;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

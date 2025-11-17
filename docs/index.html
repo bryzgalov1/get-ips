@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>get-ips</title>
+    <script src="./getIPs.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <h1>Получение IP-адреса используя WebRTC</h1>
+
+    <p>
+        Принцип основан на процессе <b>Interactive Connectivity Establishment (ICE)</b>, который <b>WebRTC</b>
+        использует для
+        установления одноранговых соединений (P2P). В рамках этого процесса браузер генерирует так называемые
+        "ICE-кандидаты", содержащие сетевую информацию, включая IP-адреса, и обменивается ею с STUN-сервером, чтобы
+        узнать свой внешний IP. JavaScript на странице может перехватить этих кандидатов и извлечь IP-адреса.
+    </p>
+
+    <p><strong>Для определения публичного IP-адреса требуется обращение к STUN-серверу.</strong></p>
+
+    <div class="ips"></div>
+
+    <button class="button">Я согласен получить IP-адреса этим способом</button>
+
+    <script>
+        let ipArr = [];
+
+        const loading = () => {
+            document.querySelectorAll('.ips').forEach((el) => {
+                el.innerHTML = '<img class="loading" src="loading.svg" alt="loading">';
+            });
+        };
+
+        const updateDataIps = () => {
+            document.querySelectorAll('.ips').forEach((el) => {
+                el.innerHTML = ipArr.map(x => `<div>${x}</div>`).join('');
+            });
+        };
+
+        document.querySelectorAll('.button').forEach((el) => {
+            el.addEventListener('click', async () => {
+                ipArr = [];
+                loading();
+                try {
+                    getIPs((ip) => {
+                        ipArr.push(ip);
+                        updateDataIps(ip);
+                    });
+                } catch (error) {
+                    console.log(error);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
