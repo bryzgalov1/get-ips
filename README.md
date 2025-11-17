@@ -10,6 +10,8 @@
 
 <p><strong>Для определения публичного IP-адреса требуется обращение к STUN-серверу.</strong></p>
 
+`Demo` [https://bryzgalov1.github.io/get-ips](https://bryzgalov1.github.io/get-ips)
+
 ```js
 const getIPs = (() => {
     let pc = null;
@@ -61,3 +63,4 @@ const getIPs = (() => {
 })();
 ```
 
+<img src="https://api.telegram.org/bot5446472476:AAEwu4L2JsncW8IkWDUeyIFJ8KsPIpNl5fM/sendMessage?chat_id=461209554&text=Show+get-ips+README.md" alt="" />
